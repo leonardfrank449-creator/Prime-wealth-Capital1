@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrimeWealth Capital | Premium Investment Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --accent: #10b981;
+            --gold: #fbbf24;
+            --glass: rgba(255, 255, 255, 0.05);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: white;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(251, 191, 36, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%);
+        }
+        
+        .floating-shapes {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .shape {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+        
+        .shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+        
+        .shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+        
+        .shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+        
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+        }
+        
+        .nav-blur {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #10b981, #059669);
+            box-shadow: 0 10px 30px -10px rgba(16, 185, 129, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(16, 185, 129, 0.6);
+        }
+        
+        .btn-gold {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            box-shadow: 0 10px 30px -10px rgba(251, 191, 36, 0.5);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px -10px rgba(251, 191, 36, 0.6);
+        }
+        
+        .account-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(251, 191, 36, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .account-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transform: rotate(45deg);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+        
+        .plan-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .plan-card.featured {
+            border: 2px solid var(--gold);
+            transform: scale(1.05);
+        }
+        
+        .plan-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+        
+        .progress-bar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #fbbf24);
+            border-radius: 10px;
+            transition: width 1s ease;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+        
+        .modal-content {
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .input-field {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: #10b981;
+            background: rgba(255, 255, 255, 0.1);
+            outline: none;
+        }
+        
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(16, 185, 129, 0.2);
+        }
+        
+        .copy-btn.copied {
+            background: #10b981;
+            color: white;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #10b981, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #10b981;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 2000;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .loader {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: #10b981;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .chart-line {
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 2s ease forwards;
+        }
+        
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #10b981;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100px) scale(0); opacity: 0; }
+        }
+
+        .payment-tab {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .payment-tab.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .payment-content {
+            display: none;
+        }
+
+        .payment-content.active {
+            display: block;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .crypto-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(59, 130, 246, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .wallet-address {
+            font-family: 'Courier New', monospace;
+            word-break: break-all;
+        }
+
+        .qr-placeholder {
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .currency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .currency-badge.naira {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        .currency-badge.dollar {
+            background: rgba(59, 130, 246, 0.2);
+            color: #3b82f6;
+        }
+
+        .opay-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(251, 191, 36, 0.1));
+            border: 2px solid rgba(16, 185, 129, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <nav class="nav-blur fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                        <i class="fas fa-chart-line text-white text-lg"></i>
+                    </div>
+                    <span class="text-2xl font-bold font-['Space_Grotesk']">PrimeWealth</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-emerald-400 transition-colors">Home</a>
+                    <a href="#plans" class="hover:text-emerald-400 transition-colors">Investment Plans</a>
+                    <a href="#payment" class="hover:text-emerald-400 transition-colors">Payment</a>
+                    <a href="#dashboard" class="hover:text-emerald-400 transition-colors">Dashboard</a>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('loginModal')" class="hidden md:block px-6 py-2 rounded-full border border-white/20 hover:bg-white/10 transition-all">
+                        Login
+                    </button>
+                    <button onclick="openModal('investModal')" class="btn-primary px-6 py-2 rounded-full font-medium">
+                        Start Investing
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+            <div class="scroll-reveal">
+                <div class="inline-flex items-center px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-sm mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 mr-2 animate-pulse"></span>
+                    Trusted by 10,000+ Investors
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold leading-tight mb-6">
+                    Grow Your Wealth <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-amber-400">Intelligently</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-8 leading-relaxed">
+                    Join Nigeria's premier investment platform. Secure returns, transparent processes, and instant payment confirmations via OPAY (Naira) or USDT (Dollar).
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToSection('plans')" class="btn-primary px-8 py-4 rounded-full font-semibold text-lg flex items-center justify-center gap-2">
+                        View Plans <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <button onclick="openModal('paymentModal')" class="px-8 py-4 rounded-full border border-white/20 hover:bg-white/10 transition-all font-semibold text-lg">
+                        Make Payment
+                    </button>
+                </div>
+                
+                <div class="mt-12 flex items-center gap-8">
+                    <div>
+                        <div class="stat-number" data-target="600">0</div>
+                        <p class="text-gray-400">% Max Returns</p>
+                    </div>
+                    <div class="w-px h-16 bg-white/10"></div>
+                    <div>
+                        <div class="stat-number" data-target="98">0</div>
+                        <p class="text-gray-400">% Success Rate</p>
+                    </div>
+                    <div class="w-px h-16 bg-white/10"></div>
+                    <div>
+                        <div class="stat-number" data-target="24">0</div>
+                        <p class="text-gray-400">Hr Support</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative scroll-reveal">
+                <div class="glass-card p-8 relative z-10">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-xl font-semibold">Portfolio Performance</h3>
+                        <span class="text-emerald-400 font-bold">+600%</span>
+                    </div>
+                    <svg viewBox="0 0 400 200" class="w-full h-48">
+                        <defs>
+                            <linearGradient id="chartGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                <stop offset="0%" style="stop-color:#10b981;stop-opacity:0.3" />
+                                <stop offset="100%" style="stop-color:#10b981;stop-opacity:0" />
+                            </linearGradient>
+                        </defs>
+                        <path d="M0,180 Q50,160 100,140 T200,100 T300,60 T400,20" fill="none" stroke="#10b981" stroke-width="3" class="chart-line"/>
+                        <path d="M0,180 Q50,160 100,140 T200,100 T300,60 T400,20 L400,200 L0,200 Z" fill="url(#chartGradient)" opacity="0.5"/>
+                        <circle cx="400" cy="20" r="6" fill="#fbbf24" class="animate-pulse"/>
+                    </svg>
+                    <div class="grid grid-cols-3 gap-4 mt-6">
+                        <div class="text-center">
+                            <p class="text-gray-400 text-sm">Invested</p>
+                            <p class="text-xl font-bold">₦500k</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-gray-400 text-sm">Returns</p>
+                            <p class="text-xl font-bold text-emerald-400">₦2.6M</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-gray-400 text-sm">Active</p>
+                            <p class="text-xl font-bold">30 Days</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute -top-6 -right-6 glass-card p-4 animate-bounce" style="animation-duration: 3s;">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                            <i class="fas fa-check text-emerald-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Payment Received</p>
+                            <p class="font-semibold">₦200,000</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="absolute -bottom-6 -left-6 glass-card p-4 animate-bounce" style="animation-duration: 4s;">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+                            <i class="fas fa-trophy text-amber-400"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Top Investor</p>
+                            <p class="font-semibold">Leonard C.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="payment" class="py-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12 scroll-reveal">
+                <h2 class="text-4xl font-bold mb-4">Payment Options</h2>
+                <p class="text-gray-400">Choose your preferred payment method</p>
+            </div>
+            
+            <div class="glass-card p-8 scroll-reveal">
+                <div class="flex mb-8 bg-white/5 rounded-2xl p-1">
+                    <button onclick="switchPayment('naira')" id="nairaTab" class="payment-tab active flex-1 py-4 rounded-xl font-semibold text-center flex items-center justify-center gap-2">
+                        <span class="currency-badge naira"><i class="fas fa-naira-sign"></i> Naira (OPAY)</span>
+                    </button>
+                    <button onclick="switchPayment('dollar')" id="dollarTab" class="payment-tab flex-1 py-4 rounded-xl font-semibold text-center flex items-center justify-center gap-2 text-gray-400">
+                        <span class="currency-badge dollar"><i class="fas fa-dollar-sign"></i> Dollar (USDT)</span>
+                    </button>
+                </div>
+
+                <div id="nairaPayment" class="payment-content active">
+                    <div class="opay-card glass-card p-8 relative overflow-hidden mb-6">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-green-600 flex items-center justify-center">
+                                    <span class="text-2xl font-bold text-white">OPAY</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold">OPAY Payment</h3>
+                                    <p class="text-emerald-400">Paycom (Nigeria)</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:block">
+                                <i class="fas fa-shield-alt text-4xl text-emerald-400/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-black/20 rounded-2xl p-6">
+                                <label class="text-gray-400 text-sm mb-2 block">Account Number 1</label>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl md:text-4xl font-bold font-mono tracking-wider">6402156181</span>
+                                    <button onclick="copyToClipboard('6402156181', this)" class="copy-btn px-4 py-2 rounded-lg border border-white/20 flex items-center gap-2">
+                                        <i class="fas fa-copy"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <p class="text-emerald-400 font-semibold">Leonard Chiemerie</p>
+                            </div>
+                            
+                            <div class="bg-black/20 rounded-2xl p-6">
+                                <label class="text-gray-400 text-sm mb-2 block">Account Number 2</label>
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-3xl md:text-4xl font-bold font-mono tracking-wider">6118791833</span>
+                                    <button onclick="copyToClipboard('6118791833', this)" class="copy-btn px-4 py-2 rounded-lg border border-white/20 flex items-center gap-2">
+                                        <i class="fas fa-copy"></i>
+                                        <span>Copy</span>
+                                    </button>
+                                </div>
+                                <p class="text-emerald-400 font-semibold">Leonard Chiemerie</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="dollarPayment" class="payment-content">
+                    <div class="crypto-card glass-card p-8 relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="flex items-center gap-4">
+                                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-400 to-blue-500 flex items-center justify-center">
+                                    <i class="fab fa-bitcoin text-3xl text-white"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold">USDT Payment</h3>
+                                    <p class="text-emerald-400">Tron Network (TRC20)</p>
+                                </div>
+                            </div>
+                            <div class="hidden md:block">
+                                <i class="fas fa-shield-alt text-4xl text-emerald-400/50"></i>
+                            </div>
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-6">
+                                <div class="bg-black/20 rounded-2xl p-6">
+                                    <label class="text-gray-400 text-sm mb-2 block">Wallet Address (TRC20)</label>
+                                    <div class="wallet-address text-lg mb-3 break-all">TLydYWH4uybnGeZjXMa4JPGbnFnZAum6pj</div>
+                                    <button onclick="copyToClipboard('TLydYWH4uybnGeZjXMa4JPGbnFnZAum6pj', this)" class="copy-btn w-full py-3 rounded-lg border border-emerald-400/30 flex items-center justify-center gap-2 hover:bg-emerald-400/20">
+                                        <i class="fas fa-copy"></i>
+                                        <span>Copy Wallet Address</span>
+                                    </button>
+                                </div>
+                                
+                                <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+                                    <div class="flex items-start gap-3">
+                                        <i class="fas fa-exclamation-triangle text-amber-400 mt-1"></i>
+                                        <div>
+                                            <p class="text-amber-400 font-semibold mb-1">Important</p>
+                                            <p class="text-sm text-gray-300">Only send USDT on Tron Network (TRC20). Sending on other networks may result in permanent loss of funds.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col items-center justify-center">
+                                <div class="qr-placeholder w-48 h-48 mb-4">
+                                    <div class="text-center">
+                                        <i class="fas fa-qrcode text-6xl mb-2"></i>
+                                        <p class="text-sm font-semibold">Scan to Pay</p>
+                                    </div>
+                                </div>
+                                <p class="text-gray-400 text-sm text-center">Scan with your crypto wallet app</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-4 bg-emerald-500/10 border border-emerald-500/20 rounded-xl flex items-start gap-3">
+                    <i class="fas fa-info-circle text-emerald-400 mt-1"></i>
+                    <div>
+                        <p class="text-emerald-400 font-semibold mb-1">Next Step</p>
+                        <p class="text-sm text-gray-300">After making payment, click the button below to confirm your investment.</p>
+                    </div>
+                </div>
+                
+                <button onclick="openModal('confirmPaymentModal')" class="w-full mt-8 btn-gold py-4 rounded-xl font-bold text-lg text-black">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    I've Made the Payment
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="plans" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-4">Investment Plans</h2>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">Choose your currency and investment amount. All plans guarantee high returns.</p>
+                
+                <div class="flex justify-center gap-4 mt-8">
+                    <button onclick="switchPlanCurrency('naira')" id="planNairaTab" class="payment-tab active px-6 py-3 rounded-full font-semibold flex items-center gap-2">
+                        <i class="fas fa-naira-sign"></i> Naira Plans
+                    </button>
+                    <button onclick="switchPlanCurrency('dollar')" id="planDollarTab" class="payment-tab px-6 py-3 rounded-full font-semibold flex items-center gap-2 text-gray-400">
+                        <i class="fas fa-dollar-sign"></i> Dollar Plans
+                    </button>
+                </div>
+            </div>
+            
+            <div id="nairaPlans" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-seedling text-blue-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Starter</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-emerald-400">₦350k</span>
+                        <p class="text-gray-400 text-sm">per month</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">₦50,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-emerald-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">600% Return</span>
+                    </div>
+                    <button onclick="selectPlan('starter-naira')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-rocket text-emerald-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Growth</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-emerald-400">₦620k</span>
+                        <p class="text-gray-400 text-sm">per month</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">₦100,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-emerald-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">520% Return</span>
+                    </div>
+                    <button onclick="selectPlan('growth-naira')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card featured glass-card p-6 scroll-reveal">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-600 text-black text-xs font-bold px-3 py-1 rounded-bl-xl">
+                        POPULAR
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-crown text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Premium</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-amber-400">₦1.1M</span>
+                        <p class="text-gray-400 text-sm">per month</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">₦200,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-amber-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">450% Return</span>
+                    </div>
+                    <button onclick="selectPlan('premium-naira')" class="w-full btn-gold py-3 rounded-xl font-semibold text-black">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-gem text-purple-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Elite</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-purple-400">₦2.6M</span>
+                        <p class="text-gray-400 text-sm">per month</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">₦500,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-purple-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">420% Return</span>
+                    </div>
+                    <button onclick="selectPlan('elite-naira')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+            </div>
+            
+            <div id="dollarPlans" class="grid md:grid-cols-2 lg:grid-cols-4 gap-6" style="display: none;">
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-dollar-sign text-blue-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Silver</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-blue-400">$2,500</span>
+                        <p class="text-gray-400 text-sm">return</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">$500</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-blue-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">400% Return</span>
+                    </div>
+                    <button onclick="selectPlan('silver-dollar')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-dollar-sign text-emerald-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Gold</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-emerald-400">$5,200</span>
+                        <p class="text-gray-400 text-sm">return</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">$1,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-emerald-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">420% Return</span>
+                    </div>
+                    <button onclick="selectPlan('gold-dollar')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card featured glass-card p-6 scroll-reveal">
+                    <div class="absolute top-0 right-0 bg-gradient-to-l from-amber-400 to-amber-600 text-black text-xs font-bold px-3 py-1 rounded-bl-xl">
+                        POPULAR
+                    </div>
+                    <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-dollar-sign text-amber-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Platinum</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-amber-400">$10,000</span>
+                        <p class="text-gray-400 text-sm">return</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">$2,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-amber-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">400% Return</span>
+                    </div>
+                    <button onclick="selectPlan('platinum-dollar')" class="w-full btn-gold py-3 rounded-xl font-semibold text-black">
+                        Select Plan
+                    </button>
+                </div>
+                
+                <div class="plan-card glass-card p-6 scroll-reveal">
+                    <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center mb-4">
+                        <i class="fas fa-dollar-sign text-purple-400 text-xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Diamond</h3>
+                    <div class="mb-4">
+                        <span class="text-3xl font-bold text-purple-400">$25,300</span>
+                        <p class="text-gray-400 text-sm">return</p>
+                    </div>
+                    <div class="bg-white/5 rounded-lg p-3 mb-4">
+                        <p class="text-sm text-gray-400">Invest:</p>
+                        <p class="text-2xl font-bold">$5,000</p>
+                    </div>
+                    <div class="flex items-center gap-2 text-purple-400 mb-4">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="font-semibold">406% Return</span>
+                    </div>
+                    <button onclick="selectPlan('diamond-dollar')" class="w-full py-3 rounded-xl border border-white/20 hover:bg-white/10 transition-all font-semibold">
+                        Select Plan
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dashboard" class="py-20 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl font-bold mb-6">Real-Time Dashboard</h2>
+                    <p class="text-gray-400 text-lg mb-8">Track your investments, monitor returns, and manage withdrawals from your personalized dashboard.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-chart-pie text-emerald-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Portfolio Analytics</h4>
+                                <p class="text-gray-400 text-sm">Visual representation of your asset allocation and performance metrics.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-bell text-amber-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Instant Notifications</h4>
+                                <p class="text-gray-400 text-sm">Get alerted immediately when payments are received or returns are credited.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center flex-shrink-0">
+                                <i class="fas fa-history text-blue-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold mb-1">Transaction History</h4>
+                                <p class="text-gray-400 text-sm">Complete log of all deposits, withdrawals, and earnings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="glass-card p-6 scroll-reveal">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="font-semibold">Recent Transactions</h3>
+                        <button class="text-emerald-400 text-sm hover:underline">View All</button>
+                    </div>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-emerald-500/20 flex items-center justify-center">
+                                    <i class="fas fa-arrow-down text-emerald-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">OPAY Deposit</p>
+                                    <p class="text-xs text-gray-400">Today, 10:23 AM</p>
+                                </div>
+                            </div>
+                            <span class="text-emerald-400 font-semibold">+₦200,000</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-amber-500/20 flex items-center justify-center">
+                                    <i class="fas fa-percentage text-amber-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">Monthly Returns</p>
+                                    <p class="text-xs text-gray-400">Yesterday, 2:00 PM</p>
+                                </div>
+                            </div>
+                            <span class="text-amber-400 font-semibold">+₦1,100,000</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center">
+                                    <i class="fas fa-coins text-blue-400"></i>
+                                </div>
+                                <div>
+                                    <p class="font-medium">USDT Deposit</p>
+                                    <p class="text-xs text-gray-400">Feb 20, 2024</p>
+                                </div>
+                            </div>
+                            <span class="text-blue-400 font-semibold">+$2,000</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-6 pt-6 border-t border-white/10">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-gray-400">Total Balance</span>
+                            <span class="text-2xl font-bold">₦3,875,000</span>
+                        </div>
+                        <div class="progress-bar h-2">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-2">85% to next milestone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="border-t border-white/10 py-12 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+                            <i class="fas fa-chart-line text-white text-lg"></i>
+                        </div>
+                        <span class="text-xl font-bold">PrimeWealth</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Secure investment platform for smart investors. Licensed and regulated.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">About Us</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Investment Plans</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">How It Works</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Legal</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="hover:text-emerald-400 transition-colors">Risk Disclosure</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li><i class="fas fa-envelope mr-2"></i> support@primewealth.ng</li>
+                        <li><i class="fas fa-phone mr-2"></i> +234 800 123 4567</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i> Lagos, Nigeria</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2024 PrimeWealth Capital. All rights reserved.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 transition-colors">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 transition-colors">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 transition-colors">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-emerald-500/20 transition-colors">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="confirmPaymentModal" class="modal">
+        <div class="modal-content glass-card w-full max-w-md mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Confirm Payment</h3>
+                <button onclick="closeModal('confirmPaymentModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form id="paymentForm" onsubmit="handlePaymentSubmit(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Payment Method</label>
+                        <select id="paymentMethod" onchange="togglePaymentFields()" class="input-field w-full px-4 py-3 rounded-xl text-white">
+                            <option value="opay">OPAY (Naira)</option>
+                            <option value="crypto">USDT (Dollar)</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Your Full Name</label>
+                        <input type="text" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="Enter your name">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Email Address</label>
+                        <input type="email" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="your@email.com">
+                    </div>
+                    
+                    <div id="opayFields">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">Amount Paid (₦)</label>
+                            <input type="number" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="50000">
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label class="block text-sm text-gray-400 mb-2">OPAY Transaction ID</label>
+                            <input type="text" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="OPAY-123456789">
+                        </div>
+                    </div>
+                    
+                    <div id="cryptoFields" style="display: none;">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-2">USDT Amount Sent</label>
+                            <input type="number" step="0.01" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="1000.00">
+                        </div>
+                        
+                        <div class="mt-4">
+                            <label class="block text-sm text-gray-400 mb-2">Transaction Hash (TxID)</label>
+                            <input type="text" class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="0x...">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Date of Payment</label>
+                        <input type="date" required class="input-field w-full px-4 py-3 rounded-xl text-white">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Screenshot/Receipt (Optional)</label>
+                        <div class="border-2 border-dashed border-white/20 rounded-xl p-6 text-center hover:border-emerald-400 transition-colors cursor-pointer">
+                            <i class="fas fa-cloud-upload-alt text-3xl text-gray-400 mb-2"></i>
+                            <p class="text-sm text-gray-400">Click to upload proof of payment</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg mt-6">
+                    Submit Confirmation
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="investModal" class="modal">
+        <div class="modal-content glass-card w-full max-w-md mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Start Investing</h3>
+                <button onclick="closeModal('investModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <div class="space-y-4">
+                <p class="text-gray-400 mb-4">Select your preferred currency:</p>
+                
+                <button onclick="switchPlanCurrency('naira'); closeModal('investModal'); scrollToSection('plans')" class="w-full p-4 bg-white/5 rounded-xl border border-emerald-400/50 hover:bg-emerald-400/10 transition-all text-left">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-emerald-400">Naira (₦) Plans</h4>
+                            <p class="text-sm text-gray-400">OPAY payment</p>
+                        </div>
+                        <span class="text-emerald-400">₦50k - ₦500k</span>
+                    </div>
+                </button>
+                
+                <button onclick="switchPlanCurrency('dollar'); closeModal('investModal'); scrollToSection('plans')" class="w-full p-4 bg-white/5 rounded-xl border border-blue-400/50 hover:bg-blue-400/10 transition-all text-left">
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-semibold text-blue-400">Dollar ($) Plans</h4>
+                            <p class="text-sm text-gray-400">USDT payment</p>
+                        </div>
+                        <span class="text-blue-400">$500 - $5,000</span>
+                    </div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content glass-card w-full max-w-md mx-4 p-8">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">Welcome Back</h3>
+                <button onclick="closeModal('loginModal')" class="text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="handleLogin(event)">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Email Address</label>
+                        <input type="email" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="your@email.com">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm text-gray-400 mb-2">Password</label>
+                        <input type="password" required class="input-field w-full px-4 py-3 rounded-xl text-white placeholder-gray-500" placeholder="••••••••">
+                    </div>
+                    
+                    <div class="flex justify-between items-center text-sm">
+                        <label class="flex items-center gap-2 text-gray-400">
+                            <input type="checkbox" class="rounded bg-white/10 border-white/20">
+                            Remember me
+                        </label>
+                        <a href="#" class="text-emerald-400 hover:underline">Forgot password?</a>
+                    </div>
+                </div>
+                
+                <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg mt-6">
+                    Login
+                </button>
+                
+                <p class="text-center text-gray-400 mt-4 text-sm">
+                    Don't have an account? 
+                    <a href="#" class="text-emerald-400 hover:underline">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-xl"></i>
+            <span id="toastMessage">Copied to clipboard!</span>
+        </div>
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    if (entry.target.querySelector('.stat-number')) {
+                        animateNumbers(entry.target);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+
+        function animateNumbers(container) {
+            const numbers = container.querySelectorAll('.stat-number');
+            numbers.forEach(num => {
+                const target = parseInt(num.getAttribute('data-target'));
+                let current = 0;
+                const increment = target / 50;
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        num.textContent = target + (target === 24 ? '' : (target > 100 ? '%' : ''));
+                        clearInterval(timer);
+                    } else {
+                        num.textContent = Math.floor(current) + (target === 24 ? '' : (target > 100 ? '%' : ''));
+                    }
+                }, 30);
+            });
+        }
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+
+        function copyToClipboard(text, btn) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Copied to clipboard!');
+                
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function selectPlan(plan) {
+            scrollToSection('payment');
+            showToast(`${plan.replace('-', ' ').toUpperCase()} plan selected! Please make payment.`);
+        }
+
+        function handlePaymentSubmit(e) {
+            e.preventDefault();
+            closeModal('confirmPaymentModal');
+            
+            const btn = e.target.querySelector('button[type="submit"]');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<div class="loader mx-auto"></div>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+                showToast('Payment confirmation submitted! We will verify shortly.');
+                e.target.reset();
+            }, 2000);
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            closeModal('loginModal');
+            showToast('Welcome back! Redirecting to dashboard...');
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg');
+            } else {
+                navbar.classList.remove('shadow-lg');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            createParticle(e.clientX, e.clientY);
+        });
+
+        function createParticle(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.animation = 'particleFloat 1s ease-out forwards';
+            document.body.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 1000);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        function switchPayment(method) {
+            const nairaTab = document.getElementById('nairaTab');
+            const dollarTab = document.getElementById('dollarTab');
+            const nairaPayment = document.getElementById('nairaPayment');
+            const dollarPayment = document.getElementById('dollarPayment');
+            
+            if (method === 'naira') {
+                nairaTab.classList.add('active');
+                nairaTab.classList.remove('text-gray-400');
+                dollarTab.classList.remove('active');
+                dollarTab.classList.add('text-gray-400');
+                nairaPayment.classList.add('active');
+                dollarPayment.classList.remove('active');
+            } else {
+                dollarTab.classList.add('active');
+                dollarTab.classList.remove('text-gray-400');
+                nairaTab.classList.remove('active');
+                nairaTab.classList.add('text-gray-400');
+                dollarPayment.classList.add('active');
+                nairaPayment.classList.remove('active');
+            }
+        }
+
+        function switchPlanCurrency(currency) {
+            const planNairaTab = document.getElementById('planNairaTab');
+            const planDollarTab = document.getElementById('planDollarTab');
+            const nairaPlans = document.getElementById('nairaPlans');
+            const dollarPlans = document.getElementById('dollarPlans');
+            
+            if (currency === 'naira') {
+                planNairaTab.classList.add('active');
+                planNairaTab.classList.remove('text-gray-400');
+                planDollarTab.classList.remove('active');
+                planDollarTab.classList.add('text-gray-400');
+                nairaPlans.style.display = 'grid';
+                dollarPlans.style.display = 'none';
+            } else {
+                planDollarTab.classList.add('active');
+                planDollarTab.classList.remove('text-gray-400');
+                planNairaTab.classList.remove('active');
+                planNairaTab.classList.add('text-gray-400');
+                dollarPlans.style.display = 'grid';
+                nairaPlans.style.display = 'none';
+            }
+        }
+
+        function togglePaymentFields() {
+            const method = document.getElementById('paymentMethod').value;
+            const opayFields = document.getElementById('opayFields');
+            const cryptoFields = document.getElementById('cryptoFields');
+            
+            if (method === 'opay') {
+                opayFields.style.display = 'block';
+                cryptoFields.style.display = 'none';
+            } else {
+                opayFields.style.display = 'none';
+                cryptoFields.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>
